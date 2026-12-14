@@ -1,0 +1,340 @@
+:root {
+  /* Institutional Palette */
+  --navy: #0f2342;         /* Deep Oxford Navy */
+  --crimson: #7c1d2b;      /* Academic Burgundy / Crimson */
+  --crimson-soft: #f9eff1; /* Subtle Burgundy Tint */
+  --gold: #8a641c;         /* Institutional Ochre / Crest Gold */
+  --ink: #1a222d;          /* Charcoal Ink */
+  --muted: #5a6575;        /* Muted Slate */
+  --line: #dce1e8;         /* Crisp Divider Gray */
+  --bg: #f3f4f6;           /* Warm Alabaster Canvas */
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  padding-top: 96px;
+}
+
+/* --- Floating Institutional Header --- */
+.floating-header {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  z-index: 1000;
+  background: rgba(15, 35, 66, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 3px solid var(--crimson); /* Classic institutional accent bar */
+  box-shadow: 0 10px 28px rgba(15, 35, 66, 0.22);
+  padding: 12px 20px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid #d4af37; /* Subtle crest gold rim */
+  display: grid;
+  place-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.brand span {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.header-note {
+  font-size: 13px;
+  color: #e2e8f0;
+  font-style: italic;
+}
+
+/* --- Main Layout --- */
+main {
+  max-width: 1120px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: var(--crimson);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  font-family: Georgia, "Times New Roman", serif; /* Editorial academic authority */
+  font-size: clamp(26px, 4vw, 36px);
+  color: var(--navy);
+  letter-spacing: -0.5px;
+  margin: 4px 0;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.count {
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* --- Panel & Filters --- */
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 35, 66, 0.05);
+  overflow: hidden;
+}
+
+.toolbar {
+  padding: 18px 22px;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar-top h2 {
+  font-size: 16px;
+  color: var(--navy);
+  margin: 0;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.filter {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: 600 12px inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.filter.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* --- Max 3 Columns & HR Dividers --- */
+.feed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 20px;
+  gap: 0;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+.notice:nth-child(3n) {
+  border-right: none;
+}
+
+.notice:nth-last-child(-n + 3) {
+  border-bottom: none;
+}
+
+.notice-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Institutional Category Badges */
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #edf1f5;
+  color: #334155;
+}
+.tag.Academic { background: #e8eef7; color: #0f2342; } /* Oxford Navy */
+.tag.Events   { background: #f9eff1; color: #7c1d2b; } /* Academic Crimson */
+.tag.Finance  { background: #fbf4e4; color: #8a641c; } /* Crest Gold/Ochre */
+.tag.Careers  { background: #e6f2ed; color: #1b5e43; } /* Forest / Ivy Green */
+.tag.General  { background: #eef0f3; color: #475569; } /* Slate Gray */
+
+.date {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.notice h3 {
+  font-size: 16px;
+  color: var(--navy);
+  line-height: 1.35;
+  margin: 10px 0 6px;
+}
+
+.notice p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  white-space: pre-wrap;
+  flex-grow: 1;
+}
+
+/* --- Optional Notice Sets --- */
+.notice-hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 14px 0 10px;
+}
+
+.notice-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.set-badge {
+  font-size: 11px;
+  font-weight: 600;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: var(--navy);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: black;
+  font-size: 12px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 15px;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 30px 20px;
+  border-top: 1px solid var(--line);
+  max-width: 1120px;
+  margin: 20px auto 0;
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 960px) {
+  .feed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .notice:nth-child(3n) { border-right: 1px solid var(--line); }
+  .notice:nth-child(2n) { border-right: none; }
+  .notice:nth-last-child(-n + 3) { border-bottom: 1px solid var(--line); }
+  .notice:nth-last-child(-n + 2) { border-bottom: none; }
+}
+
+@media (max-width: 680px) {
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .intro { align-items: start; flex-direction: column; }
+  .header-note { display: none; }
+  .feed { grid-template-columns: 1fr; padding: 12px; }
+  .notice { border-right: none !important; border-bottom: 1px solid var(--line) !important; padding: 16px 8px; }
+  .notice:last-child { border-bottom: none !important; }
+}
+
+/* --- Optional Notice Media --- */
+.notice-media {
+  margin: 12px 0 2px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f1f5f9;
+  aspect-ratio: 16 / 9;
+}
+
+.notice-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+

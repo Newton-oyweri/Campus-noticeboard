@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Noticeboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Floating Header -->
+  <header class="floating-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <strong>Campus Noticeboard</strong>
+          <span>One place for campus updates</span>
+        </div>
+      </div>
+      <div class="header-note">Stay informed. Stay connected.</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">University community</div>
+        <h1>What's happening on campus?</h1>
+        <p>Browse important announcements, opportunities and events from around campus.</p>
+      </div>
+      <div class="count" id="count">0 announcements</div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <h2>Latest announcements</h2>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="All">All</button>
+          <button class="filter" data-category="Academic">Academic</button>
+          <button class="filter" data-category="Events">Events</button>
+          <button class="filter" data-category="Finance">Finance</button>
+          <button class="filter" data-category="Careers">Careers</button>
+          <button class="filter" data-category="General">General</button>
+        </div>
+      </div>
+
+      <!-- Max 3-Column Feed -->
+      <div class="feed" id="feed" aria-live="polite"></div>
+    </section>
+  </main>
+
+   <script type="module" src="app.js"></script>
+</body>
+</html>
+
